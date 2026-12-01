@@ -1,0 +1,16 @@
+name: HAR privacy demo
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Scan tracked HAR fixtures
+        uses: TitanGra16/har-privacy-check@a55977abf820abe51f4fce1c64a618ee0f420c40
